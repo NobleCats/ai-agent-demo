@@ -45,7 +45,6 @@ function evaluation() {
     block("아직 확인하지 않은 것", "",
       table("", ["항목", "상태", "모르는 것"], [
         ["실제 AI 모델 평가", status("not_tested"), "품질, 응답 시간, 비용"],
-        ["독립 코드 검토", status("not_tested"), "작성자가 놓친 결함"],
         [noted("실제 AI 앱 연결", "MCP 서버를 쓰는 앱"), status("not_connected"), "앱에서의 동작"],
       ])));
 }

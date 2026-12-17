@@ -15,7 +15,7 @@ const STATUS = {
   verified: "검사 통과",
   not_tested: "NOT RUN",
   not_connected: "연결 안 함",
-  not_implemented: "구현 안 함",
+  not_implemented: "연동 예정",
 };
 const ERRORS = {
   request_invalid: ["요청 형식이 올바르지 않음", "필수 값이 없거나 기간의 순서, 업무 유형이 규칙에 맞지 않습니다."],
