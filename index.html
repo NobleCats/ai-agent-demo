@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="description" content="반복되는 보고 업무를 AI Agent에 맡기고, AI의 실행을 검증하고 관리하는 방식을 직접 체험하는 기술 검증용 데모입니다.">
+<title>AI Agent Platform | 기술 검증용 공개 데모</title>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/admin.css">
+<link rel="stylesheet" href="assets/landing.css">
+<script src="assets/engine.js" defer></script>
+<script src="assets/data.js" defer></script>
+<script src="assets/origin.js" defer></script>
+<script src="assets/landing.js" defer></script>
+</head>
+<body class="landing">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<p class="demo-note">기술 검증용 공개 데모입니다. 합성 데이터만 쓰며, 실제 AI 모델이나 회사 시스템에는 연결되어 있지 않습니다.</p>
+<header class="top">
+  <a class="name" href="#main">AI Agent Platform</a>
+  <nav aria-label="이 페이지의 내용">
+    <a href="#work">활용</a>
+    <a href="#control">통제</a>
+    <a href="#oversight">관리</a>
+    <a href="#next">확장</a>
+    <a href="#status">구현 현황</a>
+  </nav>
+  <a class="go" href="workspace.html?guide=a&amp;step=1">가이드 데모</a>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero">
+    <div class="pitch">
+      <h1><span>기업의 반복 업무를 자동화하고,</span> <span>AI의 실행을 검증하며,</span> <span>하나의 환경에서 관리합니다.</span></h1>
+      <p>AI에게 업무 조회와 요약을 맡기되, 숫자는 코드가 확정하고 정해진 권한을 벗어나면 멈추게 합니다. 실행 결과는 모두 관리자 화면에 남습니다.</p>
+      <p class="actions">
+        <a class="main-action" href="workspace.html?guide=a&amp;step=1">가이드 데모 시작 <small>4가지 상황</small></a>
+        <a class="action" href="workspace.html">직원용 데모 체험</a>
+        <a class="action" href="console.html">관리자 Console 체험</a>
+      </p>
+    </div>
+    <section class="trial" aria-labelledby="trial-title">
+      <h2 id="trial-title">AI가 이렇게 행동하면 어떻게 될까요?</h2>
+      <fieldset id="choices"><legend class="skip">AI의 행동 고르기</legend></fieldset>
+      <p class="asked">12월 일반 업무 보고서를 만들어 주세요.</p>
+      <div id="trial" aria-live="polite"></div>
+    </section>
+  </section>
+
+  <section id="work" class="part">
+    <header>
+      <h2>반복되는 보고 업무부터 시작합니다</h2>
+      <p>매주, 매달 비슷한 순서로 되풀이하는 일이 AI Agent에 맞습니다. 이 데모는 업무 현황 보고서를 예로 듭니다.</p>
+    </header>
+    <table class="table shift">
+      <thead><tr><th scope="col">할 일</th><th scope="col">지금까지</th><th scope="col">Agent와 함께</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">자료 찾기</th><td data-label="지금까지">기간에 맞는 업무를 찾아 모읍니다.</td><td data-label="Agent와 함께">기간과 유형만 고르면 Agent가 조회합니다.</td></tr>
+        <tr><th scope="row">건수 세기</th><td data-label="지금까지">직접 세고, 틀렸을까 봐 다시 셉니다.</td><td data-label="Agent와 함께">코드가 세고 근거가 된 업무를 함께 보여 줍니다.</td></tr>
+        <tr><th scope="row">초안 쓰기</th><td data-label="지금까지">매번 비슷한 글을 새로 씁니다.</td><td data-label="Agent와 함께">AI가 요약 초안과 먼저 볼 업무를 제안합니다.</td></tr>
+        <tr class="same"><th scope="row">확인과 판단</th><td data-label="지금까지">담당자가 합니다.</td><td data-label="Agent와 함께">여전히 담당자가 합니다.</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">시간이나 비용이 얼마나 줄어드는지는 아직 측정하지 않았습니다. 실제 업무로 시범 운영할 때 함께 측정해야 합니다.</p>
+    <div class="also">
+      <h3>같은 방식을 검토할 수 있는 업무</h3>
+      <p>고객 문의 분류, 회의록 정리, 정산 자료 대조, 사내 규정 찾기. 이 데모에는 들어 있지 않으며 업무마다 데이터와 권한을 따로 정해야 합니다.</p>
+    </div>
+  </section>
+
+  <section id="evidence" class="part">
+    <header>
+      <h2>숫자는 코드가 세고, AI는 글만 씁니다</h2>
+      <p>AI가 쓴 글은 그럴듯해도 틀릴 수 있습니다. 그래서 건수는 AI에게 맡기지 않고, 어떤 업무를 셌는지 원본과 나란히 확인할 수 있게 했습니다.</p>
+    </header>
+    <div class="proof">
+      <div id="report"></div>
+      <div class="source">
+        <h3>조회한 합성 데이터</h3>
+        <p class="muted">12월 일반 업무만 셉니다. 흐린 줄은 기간이나 권한 밖이라 세지 않았습니다.</p>
+        <div class="rows" tabindex="0" role="region" aria-label="합성 데이터 목록"><table id="source"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="control" class="part band">
+    <header>
+      <h2>AI가 규칙을 벗어나면 멈춥니다</h2>
+      <p>AI는 실수할 수 있다는 전제로 설계했습니다. 무엇을 조회하고 어떤 도구를 쓸 수 있는지는 AI가 아니라 코드가 판단합니다.</p>
+    </header>
+    <ol class="cases">
+      <li><h3>정상 업무 자동화</h3><p>요청한 범위만 조회해 보고서 초안을 만들고 성공으로 기록합니다.</p><p class="means">담당자는 자료를 모으는 대신 결과를 확인합니다.</p><a class="more" href="workspace.html?guide=a&amp;step=1">가이드로 보기<span class="skip">: 정상 업무 자동화</span></a></li>
+      <li><h3>권한 밖 조회 차단</h3><p>AI가 요청보다 넓은 기간을 조회하려 하면 데이터를 읽기 전에 멈춥니다.</p><p class="means">AI가 스스로 접근 범위를 넓힐 수 없습니다.</p><a class="more" href="workspace.html?guide=b&amp;step=1">가이드로 보기<span class="skip">: 권한 밖 조회 차단</span></a></li>
+      <li><h3>허가하지 않은 도구 차단</h3><p>AI가 이메일을 보내려 해도 등록한 도구가 아니면 실행하지 않습니다.</p><p class="means">검토하지 않은 발송이나 변경이 일어나지 않습니다.</p><a class="more" href="workspace.html?guide=c&amp;step=1">가이드로 보기<span class="skip">: 허가하지 않은 도구 차단</span></a></li>
+      <li><h3>근거 없는 수치 거부</h3><p>AI가 건수를 지어내면 보고서를 만들지 않고 거부한 이유를 남깁니다.</p><p class="means">틀린 숫자가 보고서에 실려 올라가지 않습니다.</p><a class="more" href="workspace.html?guide=d&amp;step=1">가이드로 보기<span class="skip">: 근거 없는 수치 거부</span></a></li>
+    </ol>
+  </section>
+
+  <section id="oversight" class="part">
+    <header>
+      <h2>직원이 실행하면 관리자에게 보입니다</h2>
+      <p>직원은 Workspace에서 보고서를 요청하고, 관리자는 Console에서 무엇이 성공하고 무엇이 왜 막혔는지 확인합니다. 아래는 위의 네 가지를 한 번씩 실행한 화면입니다.</p>
+    </header>
+    <div class="twin">
+      <section class="pane" aria-labelledby="pane-w">
+        <h3 id="pane-w">직원용 Workspace</h3>
+        <ul id="recent" class="recent"></ul>
+        <a class="more" href="workspace.html">직원용 데모 체험</a>
+      </section>
+      <section class="pane" aria-labelledby="pane-c">
+        <h3 id="pane-c">관리자 Console</h3>
+        <div id="console"></div>
+        <a class="more" href="console.html">관리자 Console 체험</a>
+      </section>
+    </div>
+  </section>
+
+  <section id="next" class="part">
+    <header>
+      <h2>기업 환경으로 넓히는 순서</h2>
+      <p>지금은 첫 단계를 논의할 수 있는 상태입니다. 아래는 확장 방향이며 완료한 기능이 아닙니다.</p>
+    </header>
+    <ol class="stages">
+      <li><h3>대상 업무 정하기</h3><p>반복이 많고 결과를 확인하기 쉬운 업무를 하나 고릅니다.</p><p class="decide">정할 것: 업무 범위, 성공 기준, 다룰 데이터</p></li>
+      <li><h3>시범 운영</h3><p>실제 AI 모델과 승인받은 데이터로 소수 인원이 씁니다.</p><p class="decide">정할 것: 정확도와 비용의 기준, 효과를 재는 방법</p></li>
+      <li><h3>사내 시스템 연동</h3><p>기업 인증, 부서별 권한, 업무 시스템과 연결합니다.</p><p class="decide">정할 것: 접근 권한, 보안 검토, Azure 등 배포 환경</p></li>
+      <li><h3>업무 확대와 운영</h3><p>검증한 방식을 다른 업무로 넓히고 운영 기준을 세웁니다.</p><p class="decide">정할 것: 운영 책임, 변경 승인, 장애 대응</p></li>
+    </ol>
+  </section>
+
+  <section id="status" class="part">
+    <header>
+      <h2>구현한 것과 확인하지 않은 것</h2>
+      <p>이 웹사이트는 원본 프로젝트의 화면과 규칙을 브라우저에서 재현한 시연입니다. 둘을 나누어 표시합니다.</p>
+    </header>
+    <table class="table state">
+      <thead><tr><th scope="col">항목</th><th scope="col">원본 프로젝트</th><th scope="col">이 웹사이트</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Agent 실행 순서와 호출 한도</th><td data-label="원본 프로젝트"><span class="status verified">구현, 자동 검사 통과</span></td><td data-label="이 웹사이트">시연용으로 재현</td></tr>
+        <tr><th scope="row">권한 정책과 결과 검증</th><td data-label="원본 프로젝트"><span class="status verified">구현, 자동 검사 통과</span></td><td data-label="이 웹사이트">시연용으로 재현. 실제 보안 기능이 아님</td></tr>
+        <tr><th scope="row">직원용 Workspace, 관리자 Console</th><td data-label="원본 프로젝트"><span class="status verified">구현, 자동 검사 통과</span></td><td data-label="이 웹사이트">같은 화면을 사용</td></tr>
+        <tr><th scope="row">Claude 모델 연결부</th><td data-label="원본 프로젝트"><span class="status implemented">구현, 가짜 응답으로만 검사</span></td><td data-label="이 웹사이트">없음</td></tr>
+        <tr><th scope="row">다른 AI 앱과의 연결(MCP 서버)</th><td data-label="원본 프로젝트"><span class="status implemented">구현, 실제 앱에는 연결 안 함</span></td><td data-label="이 웹사이트">없음</td></tr>
+        <tr><th scope="row">실제 AI 모델의 품질과 비용</th><td data-label="원본 프로젝트"><span class="status not_tested">NOT RUN</span></td><td data-label="이 웹사이트">실제 AI를 호출하지 않음</td></tr>
+        <tr><th scope="row">독립 코드 검토</th><td data-label="원본 프로젝트"><span class="status not_tested">NOT RUN</span></td><td data-label="이 웹사이트"><span class="status not_tested">NOT RUN</span></td></tr>
+        <tr><th scope="row">로그인, 기업 인증, 사내 시스템, 클라우드 배포</th><td data-label="원본 프로젝트"><span class="status not_implemented">구현 안 함</span></td><td data-label="이 웹사이트"><span class="status not_implemented">구현 안 함</span></td></tr>
+      </tbody>
+    </table>
+    <p class="fine" id="origin-check"></p>
+  </section>
+
+  <section id="maker" class="part">
+    <header>
+      <h2>어떻게 만들었나</h2>
+      <p>화면보다 통제와 검증을 먼저 설계했습니다. 실제 사업에서도 같은 방식으로 진행할 수 있습니다.</p>
+    </header>
+    <dl class="how">
+      <div><dt>기준을 먼저 정합니다</dt><dd>무엇이 성공이고 무엇을 막아야 하는지 검수 기준으로 적고, 승인받은 뒤에 개발합니다.</dd></div>
+      <div><dt>실패하는 검사부터 만듭니다</dt><dd>기능을 만들기 전에 검사를 먼저 작성하고, 실제로 실패하는 것을 확인한 뒤 구현합니다.</dd></div>
+      <div><dt>검사도 의심합니다</dt><dd>코드에 일부러 결함을 넣어 검사가 잡아내는지 확인하고, 놓친 결함은 검사를 보강합니다.</dd></div>
+    </dl>
+    <p class="pending">개발자 이름, 경력, 연락 방법은 공개 승인을 받은 항목만 이 자리에 넣습니다.</p>
+  </section>
+</main>
+
+<footer class="closing">
+  <div>
+    <h2>네 가지 상황을 15단계로 따라가 볼 수 있습니다</h2>
+    <p class="actions"><a class="main-action" href="workspace.html?guide=a&amp;step=1">가이드 데모 시작</a></p>
+  </div>
+  <p class="fine">특정 기업의 공식 제품이나 납품 결과물이 아닙니다. 시연 기록은 이 브라우저에만 저장하며 외부로 보내지 않습니다.</p>
+</footer>
+</body>
+</html>
