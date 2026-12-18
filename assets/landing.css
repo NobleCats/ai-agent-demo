@@ -104,7 +104,6 @@ body.landing { display: block; font-size: 1.0625rem; line-height: 1.7; }
 .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 2.5rem; }
 .how dt { font-weight: 600; }
 .how dd { margin-top: 0.375rem; color: var(--soft); }
-.pending { max-width: 44rem; margin-top: 2.5rem; padding: 0.875rem 1.25rem; border: 1px dashed var(--line-strong); border-radius: 12px; color: var(--soft); font-size: 0.9375rem; }
 
 .closing { display: grid; gap: 2.5rem; padding-block: 4.5rem 3rem; border-top: 1px solid var(--line); background: var(--side); }
 .closing .actions { margin-top: 1.5rem; }

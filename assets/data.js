@@ -157,7 +157,7 @@ const DATASET = {
 
 // 원본 프로젝트의 검사 기록이다. 이 웹사이트를 검사한 결과가 아니다.
 const ORIGIN = {
- "commit": "4f566ea",
+ "commit": "7f1b062",
  "engine_check": {
   "checked_at": "2026-12-17T21:56:54+00:00",
   "checks": 61,
@@ -165,7 +165,7 @@ const ORIGIN = {
  },
  "last_check": {
   "current": true,
-  "finished_at": "2026-12-17T22:28:07.110709+00:00",
+  "finished_at": "2026-12-18T00:33:24.408420+00:00",
   "passed": true,
   "suites": {
    "adapters": true,
@@ -178,6 +178,6 @@ const ORIGIN = {
   "adapters": 46,
   "core": 261,
   "mcp_server": 63,
-  "web": 247
+  "web": 248
  }
 };
