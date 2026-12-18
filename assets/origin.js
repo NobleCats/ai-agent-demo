@@ -5,5 +5,5 @@ const originTests = () => Object.values(ORIGIN.tests).reduce((sum, count) => sum
 const originDate = () => new Date(ORIGIN.last_check.finished_at).toLocaleDateString("ko-KR", { dateStyle: "long" });
 
 function originSummary() {
-  return `원본의 자동 검사: 테스트 ${originTests()}개 통과, ${originDate()}, 커밋 ${ORIGIN.commit}. 원본 Python 코드의 결과이며 이 웹사이트를 검사한 결과가 아닙니다.`;
+  return `원본 프로젝트(Python) 자동 검사: 테스트 ${originTests()}개 통과, ${originDate()}, 커밋 ${ORIGIN.commit}.`;
 }

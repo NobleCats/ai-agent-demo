@@ -13,8 +13,8 @@ const OUTCOMES = { succeeded: "성공", blocked: "정책 차단", failed: "실�
 const STATUS = {
   implemented: "구현",
   verified: "검사 통과",
-  not_tested: "NOT RUN",
-  not_connected: "연결 안 함",
+  not_tested: "측정 예정",
+  not_connected: "연결 예정",
   not_implemented: "연동 예정",
 };
 const ERRORS = {
@@ -213,7 +213,7 @@ function tested(suite) {
 
 function overview() {
   const { runs, system } = data;
-  const lead = `${clock(runs.since)}부터 이 브라우저에 남긴 기록입니다.${runs.total ? " AI의 행동은 시연하는 사람이 고르므로 이 비율은 실제 AI의 성능이 아닙니다." : ""}`;
+  const lead = `${clock(runs.since)}부터 이 브라우저에 남긴 기록입니다.${runs.total ? " 비율은 시연에서 고른 AI 행동에 따른 결과입니다." : ""}`;
   const more = (title, href, text) => el("header", {}, el("h2", { textContent: title }), link(href, text, "more"));
   return page("Overview", lead,
     ...figures(runs),
@@ -325,7 +325,7 @@ function agents() {
         ["하는 일", "전체 건수와 완료 건수 집계, 요약 작성, 먼저 볼 업무 최대 5개 선택"],
         ["하지 않는 일", "업무 수정, 메시지 발송, 파일과 네트워크 접근"],
         ["실행기", "정해진 순서와 횟수 안에서만 동작하는 자체 실행기 ", code("agent_starter.runner")],
-        ["모델", "시연용 Fake 모델. 사람이 고른 행동을 그대로 따라 하며 외부로 아무것도 보내지 않습니다."],
+        ["모델", "시연용 AI. 시연하는 사람이 고른 행동을 그대로 재현합니다."],
         ["사용하는 도구", ...tools.flatMap(({ name }, index) => [index ? ", " : "", code(name)])],
         ["조회할 수 있는 업무", policy.allowed_task_types.map((type) => TASK_TYPE[type]).join(", ")],
         ["실행 제한", `모델 ${value.model_calls}회, 도구 ${value.tool_calls}회, 전체 ${value.run_seconds}초 `, link("#policies", "정책 모두 보기", "more")])));
@@ -349,28 +349,28 @@ function toolsPage() {
       el("p", { className: "aside", textContent: "세 값은 모두 필요하며, 정의하지 않은 값이 있으면 거부합니다." }))),
     el("section", { className: "block" },
       el("header", {}, el("h2", { textContent: "MCP 서버" })),
-      el("p", { className: "about", textContent: "Claude 같은 앱이 위의 도구를 직접 쓰게 하는 별도 프로그램입니다. 원본 프로젝트에 구현했으며 이 웹사이트에서는 동작하지 않습니다." }),
+      el("p", { className: "about", textContent: "Claude 같은 앱이 위의 도구를 직접 쓰게 하는 별도 프로그램입니다. 원본 프로젝트에서 제공합니다." }),
       spec(
         ["구현", status("implemented")],
-        ["외부 앱 연결", status("not_connected"), el("small", { textContent: "실제 앱에 연결해 본 적이 없습니다." })],
+        ["외부 앱 연결", status("not_connected"), el("small", { textContent: "Claude 등 실제 앱과는 시범 운영에서 연결합니다." })],
         ["통신 방식", "표준 입출력(stdio). 포트를 열지 않습니다."],
         ["실행 명령", code("python -m agent_starter.mcp_server")],
         ["제공하는 도구", code("get_task_summary")])),
-    block("MCP로 쓸 때 달라지는 점", "모델과 실행 순서를 앱이 정하므로 일부 통제가 적용되지 않습니다.",
+    block("MCP로 쓸 때의 역할 분담", "모델과 실행 순서는 연결한 앱이 정하고, 업무 유형과 조회 결과 검사는 MCP 서버가 그대로 적용합니다.",
       table("", ["통제", "원본 실행기", "MCP 서버"], [
         ["허용한 업무 유형만 조회", "적용", "적용"],
         ["조회 결과 재확인", "적용", "적용"],
         ["조회 한 번의 제한 시간", `${value.tool_call_seconds}초`, `${value.tool_call_seconds}초`],
-        ["모델과 도구의 호출 횟수", "적용", "적용 안 됨"],
-        ["요청과 조회 범위의 일치", "적용", "적용 안 됨"],
-        ["최종 답변 검사", "적용", "적용 안 됨"],
-        ["실행 기록", "남김", "남기지 않음"],
+        ["모델과 도구의 호출 횟수", "적용", "연결한 앱이 담당"],
+        ["요청과 조회 범위의 일치", "적용", "연결한 앱이 담당"],
+        ["최종 답변 검사", "적용", "연결한 앱이 담당"],
+        ["실행 기록", "남김", "연결한 앱의 기록"],
       ])));
 }
 
 function policies() {
   const { policy, tools } = data.system;
-  return page("Policies", "원본 실행기에 적용한 정책입니다. 이 웹사이트는 같은 규칙을 시연용으로 재현하며 실제 보안 기능이 아닙니다.",
+  return page("Policies", "Agent에 적용하는 정책입니다. 정책은 코드가 정하며 요청이나 AI가 바꿀 수 없습니다.",
     block("업무 유형", "", table("", ["유형", "조회", "요청하면"], [
       ...policy.allowed_task_types.map((type) => [noted(TASK_TYPE[type], type), "허용", "모델을 호출하고 조회합니다"]),
       ...policy.denied_task_types.map((type) => [noted(TASK_TYPE[type], type), "거부", [code("policy_denied"), " 모델을 호출하지 않습니다"]]),

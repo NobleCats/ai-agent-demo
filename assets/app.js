@@ -63,7 +63,7 @@ function reportView(report) {
       el("dl", { className: "counts" }, count("전체", report.total_count), count("완료", report.completed_count)),
       withIds("evidence", "집계한 업무", report.evidence.task_ids)),
     el("section", { className: "unverified" },
-      el("h2", { className: "origin", textContent: "AI가 쓴 요약, 사실 여부 미확인" }),
+      el("h2", { className: "origin", textContent: "AI가 쓴 요약, 담당자 검토용" }),
       el("blockquote", { textContent: report.summary }),
       withIds("picked", "AI가 먼저 보라고 고른 업무", report.highlighted_task_ids)),
   ];

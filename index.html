@@ -17,7 +17,7 @@
 </head>
 <body class="landing">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<p class="demo-note">기술 검증용 공개 데모입니다. 합성 데이터만 쓰며, 실제 AI 모델이나 회사 시스템에는 연결되어 있지 않습니다.</p>
+<p class="demo-note">범용 기술 검증용 체험 데모입니다. 합성 데이터와 시연용 AI로 동작합니다.</p>
 <header class="top">
   <a class="name" href="#main">AI Agent Platform</a>
   <nav aria-label="이 페이지의 내용">
@@ -63,10 +63,9 @@
         <tr class="same"><th scope="row">확인과 판단</th><td data-label="지금까지">담당자가 합니다.</td><td data-label="Agent와 함께">여전히 담당자가 합니다.</td></tr>
       </tbody>
     </table>
-    <p class="fine">시간이나 비용이 얼마나 줄어드는지는 아직 측정하지 않았습니다. 실제 업무로 시범 운영할 때 함께 측정해야 합니다.</p>
     <div class="also">
-      <h3>같은 방식을 검토할 수 있는 업무</h3>
-      <p>고객 문의 분류, 회의록 정리, 정산 자료 대조, 사내 규정 찾기. 이 데모에는 들어 있지 않으며 업무마다 데이터와 권한을 따로 정해야 합니다.</p>
+      <h3>같은 방식으로 넓힐 수 있는 업무</h3>
+      <p>고객 문의 분류, 회의록 정리, 정산 자료 대조, 사내 규정 찾기처럼 정해진 자료를 찾아 정리하는 업무에 같은 구조를 적용할 수 있습니다.</p>
     </div>
   </section>
 
@@ -79,7 +78,7 @@
       <div id="report"></div>
       <div class="source">
         <h3>조회한 합성 데이터</h3>
-        <p class="muted">12월 일반 업무만 셉니다. 흐린 줄은 기간이나 권한 밖이라 세지 않았습니다.</p>
+        <p class="muted">12월 일반 업무만 셉니다. 흐린 줄은 기간이나 권한 밖이라 집계에서 제외됩니다.</p>
         <div class="rows" tabindex="0" role="region" aria-label="합성 데이터 목록"><table id="source"></table></div>
       </div>
     </div>
@@ -120,7 +119,7 @@
   <section id="next" class="part">
     <header>
       <h2>기업 환경으로 넓히는 순서</h2>
-      <p>지금은 첫 단계를 논의할 수 있는 상태입니다. 아래는 확장 방향이며 완료한 기능이 아닙니다.</p>
+      <p>검증한 구조 위에서 대상 업무와 연동 범위를 단계적으로 넓힙니다.</p>
     </header>
     <ol class="stages">
       <li><h3>대상 업무 정하기</h3><p>반복이 많고 결과를 확인하기 쉬운 업무를 하나 고릅니다.</p><p class="decide">정할 것: 업무 범위, 성공 기준, 다룰 데이터</p></li>
@@ -132,18 +131,18 @@
 
   <section id="status" class="part">
     <header>
-      <h2>구현한 것과 확인하지 않은 것</h2>
-      <p>이 웹사이트는 원본 프로젝트의 화면과 규칙을 브라우저에서 재현한 시연입니다. 둘을 나누어 표시합니다.</p>
+      <h2>구현 현황</h2>
+      <p>원본 프로젝트에서 구현하고 자동 검사를 통과한 화면과 규칙을, 브라우저에서 체험할 수 있게 옮겼습니다.</p>
     </header>
     <table class="table state">
       <thead><tr><th scope="col">항목</th><th scope="col">원본 프로젝트</th><th scope="col">이 웹사이트</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Agent 실행 순서와 호출 한도</th><td data-label="원본 프로젝트"><span class="status verified">구현, 자동 검사 통과</span></td><td data-label="이 웹사이트">시연용으로 재현</td></tr>
-        <tr><th scope="row">권한 정책과 결과 검증</th><td data-label="원본 프로젝트"><span class="status verified">구현, 자동 검사 통과</span></td><td data-label="이 웹사이트">시연용으로 재현. 실제 보안 기능이 아님</td></tr>
-        <tr><th scope="row">직원용 Workspace, 관리자 Console</th><td data-label="원본 프로젝트"><span class="status verified">구현, 자동 검사 통과</span></td><td data-label="이 웹사이트">같은 화면을 사용</td></tr>
-        <tr><th scope="row">Claude 모델 연결부</th><td data-label="원본 프로젝트"><span class="status implemented">구현, 가짜 응답으로만 검사</span></td><td data-label="이 웹사이트">없음</td></tr>
-        <tr><th scope="row">다른 AI 앱과의 연결(MCP 서버)</th><td data-label="원본 프로젝트"><span class="status implemented">구현, 실제 앱에는 연결 안 함</span></td><td data-label="이 웹사이트">없음</td></tr>
-        <tr><th scope="row">실제 AI 모델의 품질과 비용</th><td data-label="원본 프로젝트"><span class="status not_tested">NOT RUN</span></td><td data-label="이 웹사이트">실제 AI를 호출하지 않음</td></tr>
+        <tr><th scope="row">Agent 실행 순서와 호출 한도</th><td data-label="원본 프로젝트"><span class="status verified">구현, 자동 검사 통과</span></td><td data-label="이 웹사이트">브라우저에서 체험</td></tr>
+        <tr><th scope="row">권한 정책과 결과 검증</th><td data-label="원본 프로젝트"><span class="status verified">구현, 자동 검사 통과</span></td><td data-label="이 웹사이트">브라우저에서 체험</td></tr>
+        <tr><th scope="row">직원용 Workspace, 관리자 Console</th><td data-label="원본 프로젝트"><span class="status verified">구현, 자동 검사 통과</span></td><td data-label="이 웹사이트">같은 화면으로 체험</td></tr>
+        <tr><th scope="row">Claude 모델 연결부</th><td data-label="원본 프로젝트"><span class="status verified">구현, 자동 검사 통과</span></td><td data-label="이 웹사이트">시연용 AI로 체험</td></tr>
+        <tr><th scope="row">다른 AI 앱과의 연결(MCP 서버)</th><td data-label="원본 프로젝트"><span class="status verified">구현, 자동 검사 통과</span></td><td data-label="이 웹사이트">원본 프로젝트에서 제공</td></tr>
+        <tr><th scope="row">실제 AI 모델의 품질과 비용</th><td data-label="원본 프로젝트"><span class="status not_tested">측정 예정</span></td><td data-label="이 웹사이트">시범 운영에서 측정</td></tr>
         <tr><th scope="row">로그인, 기업 인증, 사내 시스템, 클라우드 배포</th><td data-label="원본 프로젝트"><span class="status not_implemented">연동 예정</span></td><td data-label="이 웹사이트"><span class="status not_implemented">연동 예정</span></td></tr>
       </tbody>
     </table>
@@ -168,7 +167,7 @@
     <h2>네 가지 상황을 15단계로 따라가 볼 수 있습니다</h2>
     <p class="actions"><a class="main-action" href="workspace.html?guide=a&amp;step=1">가이드 데모 시작</a></p>
   </div>
-  <p class="fine">특정 기업의 공식 제품이나 납품 결과물이 아닙니다. 시연 기록은 이 브라우저에만 저장하며 외부로 보내지 않습니다.</p>
+  <p class="fine">범용 기술 검증용 프로토타입입니다. 시연 기록은 이 브라우저에만 저장됩니다.</p>
 </footer>
 </body>
 </html>

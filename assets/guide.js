@@ -5,7 +5,7 @@ const GUIDES = {
   a: { name: "정상 업무 자동화", next: "b", steps: [
     { page: "workspace", scenario: "normal", look: ".send", run: true, text: "12월 일반 업무 보고서를 요청합니다. ‘보고서 만들기’를 누르세요.", means: "자료를 찾아 모으고 세던 일을 요청 한 번으로 시작합니다." },
     { page: "workspace", look: ".confirmed", text: "전체 13건, 완료 9건입니다. 이 숫자는 AI가 아니라 코드가 셌습니다.", means: "집계한 업무가 함께 나오므로 ‘원본 데이터 보기’에서 직접 세어 확인할 수 있습니다." },
-    { page: "workspace", look: ".unverified", text: "AI가 쓴 글에는 사실 여부를 확인하지 않았다고 표시합니다.", means: "AI는 초안과 우선순위를 제안하고, 판단은 담당자가 합니다." },
+    { page: "workspace", look: ".unverified", text: "AI가 쓴 글은 숫자와 구분해 담당자 검토용으로 표시합니다.", means: "AI는 초안과 우선순위를 제안하고, 판단은 담당자가 합니다." },
     { page: "console", hash: "overview", look: ".figures", text: "방금 실행이 관리자 화면에 성공으로 기록됐습니다.", means: "관리자는 누가 묻지 않아도 AI가 무엇을 했는지 볼 수 있습니다." },
   ] },
   b: { name: "권한 밖 조회 차단", next: "c", steps: [

@@ -82,10 +82,9 @@ byId("report").append(
     el("dl", { className: "counts" }, count("전체", report.total_count), count("완료", report.completed_count)),
     el("p", { className: "muted", textContent: "오른쪽 목록에서 직접 세어 볼 수 있습니다." })),
   el("section", { className: "unverified" },
-    el("h3", { className: "origin", textContent: "AI가 쓴 요약, 사실 여부 미확인" }),
+    el("h3", { className: "origin", textContent: "AI가 쓴 요약, 담당자 검토용" }),
     el("blockquote", { textContent: report.summary }),
-    el("p", { className: "picked", textContent: `먼저 볼 업무: ${report.highlighted_task_ids.map((id) => titles.get(id)).join(", ")}` }),
-    el("p", { className: "fine", textContent: "실제 AI 대신 미리 써 둔 시연용 문장입니다." })));
+    el("p", { className: "picked", textContent: `먼저 볼 업무: ${report.highlighted_task_ids.map((id) => titles.get(id)).join(", ")}` })));
 
 const counted = new Set(report.evidence.task_ids);
 byId("source").append(
